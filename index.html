@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAPTER 18</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #171722;
+  color: #E9DCEB;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* COUNTDOWN */
+
+#opening {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: radial-gradient(circle, #765078, #30243F 55%, #171722);
+}
+
+#count {
+  font-size: 100px;
+  color: #D9A5C0;
+  animation: pop 1s ease;
+}
+
+#birthday {
+  display: none;
+  font-size: clamp(30px, 8vw, 48px);
+  color: #F5D6E8;
+  animation: birthdayReveal 1.5s ease;
+}
+
+#enter {
+  display: none;
+  padding: 15px 30px;
+  border: 1px solid #D9A5C0;
+  border-radius: 30px;
+  background: #765078;
+  color: white;
+  font-size: 16px;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+/* MAIN PAGE */
+
+#main {
+  display: none;
+  padding: 25px 17px 65px;
+}
+
+.hero {
+  width: min(85%, 360px);
+  height: 220px;
+  margin: 0 auto 25px;
+  border: 1px solid #D9A5C0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #765078, #526B9A, #A94360);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 35px #76507888;
+  animation: moveToTop 1.8s ease both;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder {
+  font-size: 17px;
+  color: white;
+  padding: 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 58px);
+  letter-spacing: 5px;
+  margin: 15px 0 10px;
+}
+
+.subtitle {
+  color: #D9A5C0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.gift-heading {
+  margin: 65px 0 10px;
+  font-size: 25px;
+  color: #E9DCEB;
+}
+
+.gift-subtitle {
+  color: #D7C5B5;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+/* GIFT BOXES */
+
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.gift {
+  min-height: 155px;
+  padding: 15px 8px;
+  border: 1px solid #ffffff45;
+  border-radius: 19px;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #76507866;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 25px #0004;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.gift:nth-child(4n+1) {
+  background: linear-gradient(145deg, #765078cc, #30243Fdd);
+}
+
+.gift:nth-child(4n+2) {
+  background: linear-gradient(145deg, #A94360cc, #30243Fdd);
+}
+
+.gift:nth-child(4n+3) {
+  background: linear-gradient(145deg, #526B9Acc, #30243Fdd);
+}
+
+.gift:nth-child(4n) {
+  background: linear-gradient(145deg, #765078cc, #30243Fdd);
+}
+
+.gift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px #D9A5C077;
+}
+
+.gift:active {
+  transform: scale(.96);
+}
+
+.gift-icon {
+  font-size: 39px;
+}
+
+.gift-picture {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.gift-name {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#musicButton {
+  display: none;
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 10;
+  border: 1px solid #D9A5C0;
+  background: #30243F;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 16px;
+}
+
+/* ANIMATIONS */
+
+@keyframes pop {
+  from { transform: scale(.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes birthdayReveal {
+  from {
+    transform: scale(.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes moveToTop {
+  from {
+    transform: translateY(32vh) scale(1.08);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 600px) {
+  .gifts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- OPENING COUNTDOWN -->
+
+<section id="opening">
+  <div id="count">3</div>
+
+  <div id="birthday">
+    HAPPY BIRTHDAY! ✨
+  </div>
+
+  <button id="enter" onclick="startExperience()">
+    Enter Chapter 18 ♡
+  </button>
+</section>
+
+<!-- MAIN HOMEPAGE -->
+
+<main id="main">
+
+  <div class="hero" id="hero">
+    <div class="photo-placeholder">
+      Your picture goes here ♡
+    </div>
+  </div>
+
+  <h1>CHAPTER 18</h1>
+
+  <p class="subtitle">
+    A little world of surprises,<br>
+    made just for you.
+  </p>
+
+  <h2 class="gift-heading">
+    18 presents, just for you ♡
+  </h2>
+
+  <p class="gift-subtitle">
+    Each little box holds something special.
+  </p>
+
+  <div class="gifts" id="gifts"></div>
+
+</main>
+
+<!-- MUSIC -->
+
+<button id="musicButton" onclick="toggleMusic()">
+  ♫ Music: OFF
+</button>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+
+/* ALL 18 GIFT NAMES */
+
+const giftNames = [
+  "Little Quizzy",
+  "Mystery Treasure Hunt",
+  "Fortune Vending Machine",
+  "Photo Dump",
+  "Birthday Newspaper",
+  "Birthday Playlist",
+  "Her Little World",
+  "To Our Future Selves",
+  "Memory Lane",
+  "Sweet Surprise",
+  "Birthday Bliss",
+  "A Little Treat",
+  "Sugar Rush",
+  "Wish Upon a Cake",
+  "Sprinkle Magic",
+  "Sweet Celebration",
+  "Candles & Wishes",
+  "Birthday Magic"
+];
+
+/* ADD GIFT LINKS HERE LATER */
+
+const giftLinks = Array(18).fill("");
+
+/* ADD GIFT PICTURE LINKS HERE LATER */
+
+const giftPictures = Array(18).fill("");
+
+/* CREATE THE GIFT BOXES */
+
+const giftArea = document.getElementById("gifts");
+
+giftNames.forEach((name, i) => {
+
+  const card = document.createElement("a");
+  card.className = "gift";
+  card.href = giftLinks[i] || "#";
+
+  if (giftLinks[i]) {
+    card.target = "_blank";
+    card.rel = "noopener";
+  } else {
+    card.addEventListener("click", (event) => {
+      event.preventDefault();
+      alert("This present is waiting to be connected! ♡");
+    });
+  }
+
+  if (giftPictures[i]) {
+    const img = document.createElement("img");
+    img.src = giftPictures[i];
+    img.alt = name;
+    img.className = "gift-picture";
+    card.appendChild(img);
+  } else {
+    const icon = document.createElement("div");
+    icon.className = "gift-icon";
+    icon.textContent = "🎁";
+    card.appendChild(icon);
+  }
+
+  const label = document.createElement("div");
+  label.className = "gift-name";
+  label.textContent = name;
+
+  card.appendChild(label);
+  giftArea.appendChild(card);
+
+});
+
+/* MUSIC CONTROL */
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+function toggleMusic() {
+
+  if (music.paused) {
+    music.play().then(() => {
+      musicButton.textContent = "♫ Music: ON";
+    }).catch(() => {
+      musicButton.textContent = "♫ Tap to play";
+    });
+  } else {
+    music.pause();
+    musicButton.textContent = "♫ Music: OFF";
+  }
+
+}
+
+/* ENTER HOMEPAGE */
+
+function startExperience() {
+
+  document.getElementById("opening").style.display = "none";
+  document.getElementById("main").style.display = "block";
+  musicButton.style.display = "block";
+
+  // Music will start after the first tap.
+  toggleMusic();
+
+}
+
+/* 3-2-1 COUNTDOWN */
+
+let number = 3;
+
+const count = document.getElementById("count");
+
+const countdown = setInterval(() => {
+
+  number--;
+
+  if (number > 0) {
+    count.textContent = number;
+  } else {
+
+    clearInterval(countdown);
+
+    count.style.display = "none";
+
+    document.getElementById("birthday").style.display = "block";
+
+    setTimeout(() => {
+      document.getElementById("enter").style.display = "inline-block";
+    }, 1500);
+
+  }
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
