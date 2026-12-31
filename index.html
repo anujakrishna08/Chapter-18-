@@ -1,434 +1,183 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHAPTER 18</title>
+<title>Chapter 18 ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #171722;
-  color: #E9DCEB;
-  font-family: Georgia, serif;
-  text-align: center;
-  overflow-x: hidden;
-}
-
-/* COUNTDOWN */
-
-#opening {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  background: radial-gradient(circle, #765078, #30243F 55%, #171722);
-}
-
-#count {
-  font-size: 100px;
-  color: #D9A5C0;
-  animation: pop 1s ease;
-}
-
-#birthday {
-  display: none;
-  font-size: clamp(30px, 8vw, 48px);
-  color: #F5D6E8;
-  animation: birthdayReveal 1.5s ease;
-}
-
-#enter {
-  display: none;
-  padding: 15px 30px;
-  border: 1px solid #D9A5C0;
-  border-radius: 30px;
-  background: #765078;
-  color: white;
-  font-size: 16px;
-  margin-top: 30px;
-  cursor: pointer;
-}
-
-/* MAIN PAGE */
-
-#main {
-  display: none;
-  padding: 25px 17px 65px;
-}
-
-.hero {
-  width: min(85%, 360px);
-  height: 220px;
-  margin: 0 auto 25px;
-  border: 1px solid #D9A5C0;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #765078, #526B9A, #A94360);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  box-shadow: 0 0 35px #76507888;
-  animation: moveToTop 1.8s ease both;
-}
-
-.hero img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.photo-placeholder {
-  font-size: 17px;
-  color: white;
-  padding: 20px;
-}
-
-h1 {
-  font-size: clamp(38px, 10vw, 58px);
-  letter-spacing: 5px;
-  margin: 15px 0 10px;
-}
-
-.subtitle {
-  color: #D9A5C0;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.gift-heading {
-  margin: 65px 0 10px;
-  font-size: 25px;
-  color: #E9DCEB;
-}
-
-.gift-subtitle {
-  color: #D7C5B5;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  margin-bottom: 30px;
-}
-
-/* GIFT BOXES */
-
-.gifts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 700px;
-  margin: auto;
-}
-
-.gift {
-  min-height: 155px;
-  padding: 15px 8px;
-  border: 1px solid #ffffff45;
-  border-radius: 19px;
-  color: white;
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  background: #76507866;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 25px #0004;
-  transition: transform .3s, box-shadow .3s;
-}
-
-.gift:nth-child(4n+1) {
-  background: linear-gradient(145deg, #765078cc, #30243Fdd);
-}
-
-.gift:nth-child(4n+2) {
-  background: linear-gradient(145deg, #A94360cc, #30243Fdd);
-}
-
-.gift:nth-child(4n+3) {
-  background: linear-gradient(145deg, #526B9Acc, #30243Fdd);
-}
-
-.gift:nth-child(4n) {
-  background: linear-gradient(145deg, #765078cc, #30243Fdd);
-}
-
-.gift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 0 25px #D9A5C077;
-}
-
-.gift:active {
-  transform: scale(.96);
-}
-
-.gift-icon {
-  font-size: 39px;
-}
-
-.gift-picture {
-  width: 58px;
-  height: 58px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-.gift-name {
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-#musicButton {
-  display: none;
-  position: fixed;
-  right: 15px;
-  bottom: 15px;
-  z-index: 10;
-  border: 1px solid #D9A5C0;
-  background: #30243F;
-  color: white;
-  border-radius: 30px;
-  padding: 12px 16px;
-}
-
-/* ANIMATIONS */
-
-@keyframes pop {
-  from { transform: scale(.3); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-@keyframes birthdayReveal {
-  from {
-    transform: scale(.4);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes moveToTop {
-  from {
-    transform: translateY(32vh) scale(1.08);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-}
-
-@media (min-width: 600px) {
-  .gifts {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#171722;color:white;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+#opening{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(circle at 20% 20%,#76507866,transparent 40%),radial-gradient(circle at 80% 80%,#526B9A66,transparent 40%),linear-gradient(140deg,#171722,#30243F,#171722)}
+.opening-content{max-width:500px}
+.small-line{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#D9A5C0;margin-bottom:25px}
+#countdown{font-family:'Playfair Display',serif;font-size:clamp(85px,22vw,150px);color:#E9DCEB;text-shadow:0 0 35px #d9a5c066;transition:.5s}
+#birthdayText{font-family:'Playfair Display',serif;font-size:clamp(38px,10vw,65px);color:#D9A5C0;margin:15px 0;opacity:0;transform:translateY(20px);transition:1s}
+#birthdayText.show{opacity:1;transform:translateY(0)}
+.opening-subtitle{color:#e9dceb;font-size:13px;letter-spacing:1px;margin-top:12px}
+#enterButton{margin-top:35px;padding:14px 30px;border:1px solid #d9a5c0aa;border-radius:40px;background:#d9a5c022;color:white;font-size:13px;letter-spacing:1px;opacity:0;transition:.5s}
+#enterButton.show{opacity:1}
+#enterButton:hover{background:#d9a5c044;transform:translateY(-3px)}
+#mainPage{display:none;min-height:100vh;background:radial-gradient(ellipse at top,#76507844,transparent 50%),linear-gradient(180deg,#171722,#241b30 55%,#171722);padding-bottom:65px}
+.hero{text-align:center;padding:65px 20px 30px}
+.cover-wrap{width:min(75vw,280px);margin:0 auto 30px;border-radius:20px;overflow:hidden;border:1px solid #e9dceb66;box-shadow:0 15px 50px #0008;animation:floatIn 1.5s ease both}
+.cover-wrap img{width:100%;display:block;object-fit:cover}
+@keyframes floatIn{from{opacity:0;transform:translateY(70px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(45px,12vw,75px);letter-spacing:5px;color:#E9DCEB;margin-bottom:12px}
+.hero .subtitle{font-size:12px;color:#D9A5C0;letter-spacing:3px;text-transform:uppercase}
+.hero .intro{max-width:420px;margin:25px auto 0;font-size:13px;color:#e9dceb;line-height:1.9}
+.gifts-heading{text-align:center;margin:35px 15px 30px}
+.gifts-heading h2{font-family:'Playfair Display',serif;font-size:clamp(27px,7vw,38px);color:#D9A5C0;font-weight:500}
+.gifts-heading p{font-size:11px;color:#c9bdd2;margin-top:10px;letter-spacing:1px}
+.gift-grid{width:min(92%,900px);margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.gift-card{min-height:165px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:17px 10px;border-radius:18px;border:1px solid #ffffff35;background:linear-gradient(145deg,#ffffff16,#ffffff05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 25px #0003;text-decoration:none;color:white;overflow:hidden;transition:.3s ease}
+.gift-card:nth-child(4n+1){border-color:#765078aa;background:linear-gradient(145deg,#76507866,#30243F55)}
+.gift-card:nth-child(4n+2){border-color:#A9436088;background:linear-gradient(145deg,#A943604d,#30243F55)}
+.gift-card:nth-child(4n+3){border-color:#526B9A99;background:linear-gradient(145deg,#526B9A66,#30243F55)}
+.gift-card:nth-child(4n){border-color:#D9A5C088;background:linear-gradient(145deg,#D9A5C044,#30243F55)}
+.gift-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px #0005}
+.gift-card:active{transform:scale(.97)}
+.gift-number{font-size:10px;color:#E9DCEB;letter-spacing:3px;margin-bottom:10px}
+.gift-icon{font-size:30px;margin-bottom:12px;filter:drop-shadow(0 4px 8px #0004)}
+.gift-name{font-family:'Playfair Display',serif;font-size:17px;line-height:1.35;color:#fff3fa}
+.gift-card img{width:100%;height:90px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+.footer{text-align:center;padding:55px 20px 15px;color:#c9bdd2;font-family:'Playfair Display',serif;font-size:19px}
+.footer span{display:block;font-family:'Poppins',sans-serif;font-size:10px;letter-spacing:2px;margin-top:12px;color:#D9A5C0}
+@media(min-width:650px){.gift-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.gift-card{min-height:190px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 
 <body>
 
-<!-- OPENING COUNTDOWN -->
-
 <section id="opening">
-  <div id="count">3</div>
-
-  <div id="birthday">
-    HAPPY BIRTHDAY! ✨
+  <div class="opening-content">
+    <p class="small-line">A little something for you</p>
+    <div id="countdown">3</div>
+    <h1 id="birthdayText">Happy Birthday!</h1>
+    <p class="opening-subtitle" id="openingSubtitle">Your next chapter begins here ♡</p>
+    <button id="enterButton" onclick="enterChapter()">ENTER CHAPTER 18 ♡</button>
   </div>
-
-  <button id="enter" onclick="startExperience()">
-    Enter Chapter 18 ♡
-  </button>
 </section>
 
-<!-- MAIN HOMEPAGE -->
-
-<main id="main">
-
-  <div class="hero" id="hero">
-    <div class="photo-placeholder">
-      Your picture goes here ♡
+<main id="mainPage">
+  <header class="hero">
+    <div class="cover-wrap">
+      <img src="Cover.jpg" alt="Birthday cover picture">
     </div>
-  </div>
+    <p class="subtitle">A birthday made just for you</p>
+    <h1>CHAPTER 18</h1>
+    <p class="intro">A little world filled with memories, surprises, laughter and everything I wanted to give you. Here's to your next chapter. ♡</p>
+  </header>
 
-  <h1>CHAPTER 18</h1>
+  <section class="gifts-heading">
+    <h2>18 presents, just for you</h2>
+    <p>Take your time. There's something waiting in every box ♡</p>
+  </section>
 
-  <p class="subtitle">
-    A little world of surprises,<br>
-    made just for you.
-  </p>
+  <section class="gift-grid" id="giftGrid"></section>
 
-  <h2 class="gift-heading">
-    18 presents, just for you ♡
-  </h2>
-
-  <p class="gift-subtitle">
-    Each little box holds something special.
-  </p>
-
-  <div class="gifts" id="gifts"></div>
-
+  <footer class="footer">
+    Made with love, just for you.
+    <span>END OF CHAPTER? NEVER. ♡</span>
+  </footer>
 </main>
 
-<!-- MUSIC -->
-
-<button id="musicButton" onclick="toggleMusic()">
-  ♫ Music: OFF
-</button>
-
-<audio id="music" src="music.mp3" loop></audio>
-
 <script>
+const countdown=document.getElementById("countdown");
+const birthdayText=document.getElementById("birthdayText");
+const openingSubtitle=document.getElementById("openingSubtitle");
+const enterButton=document.getElementById("enterButton");
 
-/* ALL 18 GIFT NAMES */
+let count=3;
+const countdownTimer=setInterval(()=>{
+  count--;
+  if(count>0){
+    countdown.textContent=count;
+  }else{
+    clearInterval(countdownTimer);
+    countdown.style.display="none";
+    birthdayText.classList.add("show");
+    openingSubtitle.textContent="A new chapter, a new adventure ♡";
+    enterButton.classList.add("show");
+  }
+},1000);
 
-const giftNames = [
-  "Little Quizzy",
-  "Mystery Treasure Hunt",
-  "Fortune Vending Machine",
-  "Photo Dump",
-  "Birthday Newspaper",
-  "Birthday Playlist",
-  "Her Little World",
-  "To Our Future Selves",
-  "Memory Lane",
-  "Sweet Surprise",
-  "Birthday Bliss",
-  "A Little Treat",
-  "Sugar Rush",
-  "Wish Upon a Cake",
-  "Sprinkle Magic",
-  "Sweet Celebration",
-  "Candles & Wishes",
-  "Birthday Magic"
+const gifts=[
+{name:"Little Quizzy",icon:"📝",link:"https://unwrapio.com/q/zBObY9Co"},
+{name:"Mystery Treasure Hunt",icon:"🗝️",link:"https://treasurequesting.com/join/VMWTEB"},
+{name:"Fortune Vending Machine",icon:"🎰",link:"https://gacha-message.vercel.app/#v2.N4IgLglmA2CmIC4QDED2AnMBXAdrABAG6w4AmEOA5vgLawDO9AhpQSADQh2MsOIDaoMLAAeYRCEAU5PgCC+aFBgEmpYjmzoCEevgDGqGhWoBPVFnT4A7k2MA6fAGUb+Yw3xhU+XKIAOsXcKk+D7QTDj0AIQgAL7sQqLiSIC8G4BAe-gA6kzoOEYI+ACaZhak6Ew0TJC6+ABGsAAWTIQQRVYQ0NB6qOoUWLD2AKo4AGYY2DgVsNDG7O51sJr42vg4nrrmfTFx4AkSSYDpO44GsF1aOvT+mjDGRPPXlKXCQ1gdHvgNxC5mizizsBAWCiGfXwAAoAPIAaxsMxWYHw9E8510lymtgAlJt4mIJIAeDcA7PsFFoARgAHGA6i5YFlWu0augjMtYJZaLAaBgIAwYUz8L55hycLo3GEgpomAjwu5EYY4LZMdtsclAHS7hKwNI6CK6b0aynwpGc5Iq7nMEoorxO+FQQ0+5nwQ0aRSgBDobPpDFlsSxiRAgD4NwBve7I9PMwEwKLbXWR6HUID5FjpKKgGa99O1-HDyjhri6CPQ2lN4R5XfR7IVVRCVszLFHdBSTlEPfKvfhUiqLE8NAR9OoQxLQlhKHVhOgZgBHXr0SBdJjVOC6-zaZoS4X4Q1wMVw82s6pZUqMBlsujqd1bYQKkA4wD4+-gACJdADkcNwpHmDEg5WE1vQ52gQ2LZlvC10JgfCnGdLVoDACANH5TFVckKAhI9PVxQAA-cOOg4Koa1bw+WoSFaSMGRGCxDH7OF6HMHx6XOa0rDmaCvlXcceREPwAkWMBEIbXZABidlt5CwXQIWuIixlgPISy1D5LSGCBdAgJh2muXBoFQQTYCCZSIEMQIan+ck9WuSxtDmegZjqPsdCXMIVmMPcGGYVgdCGdADBZOsAF1oiAA"},
+{name:"Photo Dump",icon:"📸",picture:"Photo Dump .png"},
+{name:"Birthday Newspaper",icon:"📰",picture:"Bday newpaper.png"},
+{name:"For You, Ponnuttyy",icon:"🎧",link:"https://open.spotify.com/playlist/5fvCd4aJvfxmjdUGEFSdTx?si=MZaghhV4QpO-ibDeFWmgqg&utm_source=copy-link&pt=30b83eab93013ef1fd171e08d69833c1&sci=spotify%3Acard-config%3A0VH39Zwm2U80VbNAlStyYg"},
+{name:"Her Little World",icon:"🌷",picture:"Pinterest board.png"},
+{name:"To Our Future Selves",icon:"💌",link:"https://drive.google.com/drive/folders/1Ln88CLLGQEURZNL7gLVOsCCajkhbGIkQ"},
+{name:"Memory Lane",icon:"🖼️",link:"https://drive.google.com/drive/folders/1H_SMkNrW4AJ-jLCYnfHW68g9y4YBcZUE"},
+{name:"Sweet Surprise",icon:"🎁",link:"https://gifft.me/o/d/d23lsau5ka1zq8wcpomsccd3"},
+{name:"Birthday Bliss",icon:"💗",link:"https://gifft.me/o/bc/a4hp6d3211d2an34xaoh77zi"},
+{name:"A Little Treat",icon:"🍬",link:"https://gifft.me/o/b/59xmdxp94jlxfw99s7m5k2t5"},
+{name:"Sugar Rush",icon:"🍭",link:"https://gifft.me/o/s/zqj0cr3693vrnjk7gf7qaejn"},
+{name:"Wish Upon a Cake",icon:"🎂",link:"https://gifft.me/o/gp/dmdk7idehd54y4xqwbd7bjfw"},
+{name:"Sprinkle Magic",icon:"✨",link:"https://gifft.me/o/tyo/1h5g0vtmnumewcx4vfewufyj"},
+{name:"Sweet Celebration",icon:"🎉",link:"https://gifft.me/o/hjs/mklt6yvq5hgc439wyudzvh14"},
+{name:"Candles & Wishes",icon:"🕯️",link:"https://gifft.me/o/af/e20zafz1ghm3yxlnysiu0fd3"},
+{name:"Birthday Magic",icon:"🌟",link:"https://gifft.me/o/e/1vup55urondsios59ojpg3oi"}
 ];
 
-/* ADD GIFT LINKS HERE LATER */
+const giftGrid=document.getElementById("giftGrid");
 
-const giftLinks = Array(18).fill("");
+gifts.forEach((gift,index)=>{
+  const card=document.createElement("a");
+  card.className="gift-card";
 
-/* ADD GIFT PICTURE LINKS HERE LATER */
+  // A gift opens its own link, or its uploaded picture if there is no link.
+  const destination=gift.link||gift.picture;
 
-const giftPictures = Array(18).fill("");
-
-/* CREATE THE GIFT BOXES */
-
-const giftArea = document.getElementById("gifts");
-
-giftNames.forEach((name, i) => {
-
-  const card = document.createElement("a");
-  card.className = "gift";
-  card.href = giftLinks[i] || "#";
-
-  if (giftLinks[i]) {
-    card.target = "_blank";
-    card.rel = "noopener";
-  } else {
-    card.addEventListener("click", (event) => {
+  if(destination){
+    card.href=destination;
+    card.target="_blank";
+    card.rel="noopener noreferrer";
+  }else{
+    card.href="#";
+    card.addEventListener("click",event=>{
       event.preventDefault();
-      alert("This present is waiting to be connected! ♡");
+      alert("This present is waiting for its link! ♡");
     });
   }
 
-  if (giftPictures[i]) {
-    const img = document.createElement("img");
-    img.src = giftPictures[i];
-    img.alt = name;
-    img.className = "gift-picture";
+  const number=document.createElement("span");
+  number.className="gift-number";
+  number.textContent=String(index+1).padStart(2,"0");
+  card.appendChild(number);
+
+  if(gift.picture){
+    const img=document.createElement("img");
+    img.src=gift.picture;
+    img.alt=gift.name;
     card.appendChild(img);
-  } else {
-    const icon = document.createElement("div");
-    icon.className = "gift-icon";
-    icon.textContent = "🎁";
+  }else{
+    const icon=document.createElement("div");
+    icon.className="gift-icon";
+    icon.textContent=gift.icon;
     card.appendChild(icon);
   }
 
-  const label = document.createElement("div");
-  label.className = "gift-name";
-  label.textContent = name;
+  const name=document.createElement("div");
+  name.className="gift-name";
+  name.textContent=gift.name;
+  card.appendChild(name);
 
-  card.appendChild(label);
-  giftArea.appendChild(card);
-
+  giftGrid.appendChild(card);
 });
 
-/* MUSIC CONTROL */
-
-const music = document.getElementById("music");
-const musicButton = document.getElementById("musicButton");
-
-function toggleMusic() {
-
-  if (music.paused) {
-    music.play().then(() => {
-      musicButton.textContent = "♫ Music: ON";
-    }).catch(() => {
-      musicButton.textContent = "♫ Tap to play";
-    });
-  } else {
-    music.pause();
-    musicButton.textContent = "♫ Music: OFF";
-  }
-
+function enterChapter(){
+  document.getElementById("opening").style.display="none";
+  document.getElementById("mainPage").style.display="block";
+  window.scrollTo(0,0);
 }
-
-/* ENTER HOMEPAGE */
-
-function startExperience() {
-
-  document.getElementById("opening").style.display = "none";
-  document.getElementById("main").style.display = "block";
-  musicButton.style.display = "block";
-
-  // Music will start after the first tap.
-  toggleMusic();
-
-}
-
-/* 3-2-1 COUNTDOWN */
-
-let number = 3;
-
-const count = document.getElementById("count");
-
-const countdown = setInterval(() => {
-
-  number--;
-
-  if (number > 0) {
-    count.textContent = number;
-  } else {
-
-    clearInterval(countdown);
-
-    count.style.display = "none";
-
-    document.getElementById("birthday").style.display = "block";
-
-    setTimeout(() => {
-      document.getElementById("enter").style.display = "inline-block";
-    }, 1500);
-
-  }
-
-}, 1000);
-
 </script>
-
 </body>
 </html>
